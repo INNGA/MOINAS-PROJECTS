@@ -1,0 +1,62 @@
+/* style.css */
+:root {
+    --primary-blue: #0056b3;
+    --dark-grey: #333;
+    --accent-orange: #ff6600;
+}
+
+body { font-family: 'Arial', sans-serif; margin: 0; color: var(--dark-grey); }
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo { font-size: 1.5rem; font-weight: bold; }
+.logo span { color: var(--primary-blue); }
+
+#nav-links { list-style: none; display: flex; align-items: center; }
+#nav-links li { margin-left: 20px; }
+
+.call-btn {
+    background: var(--accent-orange);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('plumbing-bg.jpg');
+    background-size: cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 { font-size: 2.5rem; }
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 2rem 5%;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); border-color: var(--primary-blue); }

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoinasProjects | Expert Plumbing & Gas</title>
+    
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #f8f9fa;
+            --accent: #ff6600;
+            --dark: #212529;
+            --light: #ffffff;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            scroll-behavior: smooth; 
+        }
+
+        body { line-height: 1.6; color: var(--dark); background-color: var(--light); }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: var(--light); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; text-decoration: none; color: var(--dark); }
+        .logo span { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,40,80,0.8), rgba(0,40,80,0.8)), url('image.png');
+            background-size: cover; background-position: center; padding: 120px 5%; text-align: center; color: white;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        /* --- Services/Sectors --- */
+        .services-section { padding: 80px 5%; text-align: center; }
+        .sector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .sector-card {
+            background: var(--secondary); padding: 40px 30px; border-radius: 15px; 
+            cursor: pointer; transition: 0.3s; border: 1px solid #ddd;
+        }
+        .sector-card:hover { transform: translateY(-10px); border-color: var(--primary); background: white; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .sector-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.5rem; }
+        .view-btn { display: inline-block; margin-top: 15px; color: var(--accent); font-weight: bold; text-decoration: none; }
+
+        /* --- Contact Section --- */
+        .contact-section { padding: 80px 5%; background: var(--secondary); text-align: center; }
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1100px; margin: 40px auto 0;
+        }
+        .contact-card {
+            background: var(--light); padding: 40px 20px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .contact-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .contact-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .contact-card h4 { color: var(--primary); margin-bottom: 10px; text-transform: uppercase; }
+        .contact-card a, .contact-card p { 
+            text-decoration: none; color: var(--dark); font-weight: 600; font-size: 1.1rem; word-break: break-all; 
+        }
+
+        /* --- Modal System --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.85); overflow-y: auto;
+        }
+        .modal-content {
+            background: white; margin: 5% auto; padding: 40px; width: 90%; max-width: 900px;
+            border-radius: 15px; position: relative;
+        }
+        .close-modal { position: absolute; right: 25px; top: 15px; font-size: 35px; cursor: pointer; color: #888; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin: 25px 0; }
+        .gallery-grid img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; transition: 0.3s; }
+        .gallery-grid img:hover { filter: brightness(1.1); }
+        .reviews-box { background: #f9f9f9; padding: 25px; border-radius: 8px; margin-top: 20px; text-align: left; }
+        .review-item { border-left: 4px solid var(--accent); padding-left: 15px; margin-bottom: 20px; font-style: italic; }
+        .review-item b { display: block; font-style: normal; margin-top: 5px; color: var(--primary); }
+
+        /* --- Footer --- */
+        footer { background: var(--dark); color: white; padding: 60px 5% 20px; text-align: center; }
+        .footer-content {
+            max-width: 1100px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: left;
+        }
+        .footer-links { list-style: none; margin-top: 15px; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #bbb; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-bottom { margin-top: 50px; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">MOINAS<span>PROJECTS</span></a>
+        <div>
+            <a href="tel:0722864708" style="text-decoration: none; font-weight: bold; color: var(--accent);">Call: (072) 286-4708</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Expert Plumbing & Gas Solutions</h1>
+        <p>Reliable service for homes and businesses. High-quality workmanship guaranteed.</p>
+    </section>
+
+    <section class="services-section" id="services">
+        <h2>Our Specialized Sectors</h2>
+        <div class="sector-grid">
+            <div class="sector-card" onclick="openSector('residential')">
+                <h3>🏠 Residential Service</h3>
+                <p>New builds, home renovations, and full piping systems.</p>
+                <span class="view-btn">View Photos & Reviews →</span>
+            </div>
+
+            <div class="sector-card" onclick="openSector('repair')">
+                <h3>🔧 Plumber Repair</h3>
+                <p>Emergency leaks, drain cleaning, and general maintenance.</p>
+                <span class="view-btn">View Photos & Reviews →</span>
+            </div>
+
+            <div class="sector-card" onclick="openSector('gas')">
+                <h3>☀️ Gas & Solar Lines</h3>
+                <p>Solar geysers, gas appliance hookups, and line safety.</p>
+                <span class="view-btn">View Photos & Reviews →</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Get In Touch</h2>
+        <p>Ready to start your project? We are available for quotes and consultations.</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h4>Email Us</h4>
+                <a href="mailto:moinasprojects@gmail.com">moinasprojects@gmail.com</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h4>Call / WhatsApp</h4>
+                <a href="tel:0722864708">(072) 286-4708</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">⏰</div>
+                <h4>Working Hours</h4>
+                <p>Mon - Sat: 08:00 - 18:00</p>
+                <span style="color: var(--accent); font-size: 0.85rem; margin-top: 5px; font-weight: bold;">Emergency: 24/7 Available</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="sectorModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--primary);">Sector Title</h2>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3>Project Gallery</h3>
+            <div class="gallery-grid" id="modalGallery"></div>
+
+            <h3>Customer Reviews</h3>
+            <div class="reviews-box" id="modalReviews"></div>
+
+            <button onclick="closeModal()" class="view-btn" style="cursor:pointer; border:none; background:none; margin-top: 30px;">← Back to Services</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#" class="logo" style="color: white;">MOINAS<span style="color: var(--primary);">PROJECTS</span></a>
+                <p style="color: #bbb; margin-top: 15px; font-size: 0.9rem;">
+                    Registered plumbing and gas specialists. We pride ourselves on delivering professional, long-lasting solutions for every client.
+                </p>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 10px;">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="tel:0722864708">Call Emergency Line</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="margin-bottom: 10px;">Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@moinasprojects.co.za">Official Email</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MoinasProjects LTD. Professional Service You Can Trust.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for each sector
+        const sectorData = {
+            residential: {
+                title: "Residential Service Portfolio",
+                images: [
+                    "BATHROOM.jpeg",
+                     "BATHROOM1.jpeg",
+                      "BATHROOM2.jpeg",
+                       "BATHROOM3.jpeg",
+                        "BATHROOM4.jpeg",
+                        "BATHROOM5.jpeg",
+                        "BATHROOM6.jpeg",
+                         "BATHROOM7.jpeg",
+                          "BATHROOM8.jpeg",
+                           "BATHROOM9.jpeg",
+                            "BATHROOM10.jpeg",
+                             "BATHROOM11.jpeg",
+                              "BATHROOM12.jpeg",
+                    
+                ],
+                reviews: [
+                   {text: "NOT YET" },
+                    {text: "NOT YET"}
+                ]
+            },
+            repair: {
+                title: "Plumber Repair & Maintenance",
+                images: [
+                    "O1.jpeg",
+                    "O2.jpeg",
+                    "O3.jpeg",
+                    "O4.jpeg",
+                    "O5.jpeg",
+                    "O6.jpeg",
+                    "O7.jpeg",
+                    "O8.jpeg",
+                    "O9.jpeg",
+                    "O10.jpeg",
+                    "O11.jpeg",
+                    "O12.jpeg",
+                    "O13.jpeg",
+                    "O14.jpeg",
+                    "O15.jpeg",
+                    "O16.jpeg",
+                    "O17.jpeg",
+                ],
+                reviews: [
+                    {text: "NOT YET" },
+                    {text: "NOT YET"}
+                ]
+            },
+            gas: {
+                title: "Gas & Solar Installations",
+                images: [
+                    "IMAGE1.jpeg",
+                     "IMAGE2.jpeg",
+                      "IMAGE3.jpeg",
+                       "IMAGE4.jpeg",
+                       "IMAGE5.jpeg",
+                       "IMAGE6.jpeg",
+                       "IMAGE7.jpeg",
+                       "IMAGE8.jpeg",
+                       "IMAGE9.jpeg",
+                       "IMAGE10.jpeg",
+                       "IMAGE11.jpeg",
+                       "IMAGE12.jpeg",
+                       "IMAGE13.jpeg",
+                       "IMAGE14.jpeg",
+                       "IMAGE15.jpeg",
+                       "IMAGE16.jpeg",
+                       "IMAGE17.jpeg"
+                ],
+                reviews: [
+                  {text: "NOT YET" },
+                    {text: "NOT YET"}
+                ]
+            }
+        };
+
+        function openSector(sector) {
+            const data = sectorData[sector];
+            document.getElementById('modalTitle').innerText = data.title;
+            
+            // Inject Images
+            const gallery = document.getElementById('modalGallery');
+            gallery.innerHTML = data.images.map(img => `<img src="${img}" alt="Project Image">`).join('');
+            
+            // Inject Reviews
+            const reviews = document.getElementById('modalReviews');
+            reviews.innerHTML = data.reviews.map(rev => `
+                <div class="review-item">
+                    "${rev.text}"
+                    <b>- ${rev.user}</b>
+                </div>
+            `).join('');
+
+            document.getElementById('sectorModal').style.display = 'block';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            document.getElementById('sectorModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Close modal if user clicks outside of the content box
+        window.onclick = function(event) {
+            const modal = document.getElementById('sectorModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
