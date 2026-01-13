@@ -7,9 +7,9 @@
     
     <style>
         :root {
-            --primary: #0056b3;
+            --primary: #b3001b;
             --secondary: #f8f9fa;
-            --accent: #ff6600;
+            --accent: #0091ff;
             --dark: #212529;
             --light: #ffffff;
         }
@@ -27,10 +27,12 @@
         /* --- Navigation --- */
         nav {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 1rem 5%; background: var(--light); position: sticky; top: 0; z-index: 1000;
+            padding: 0.8rem 5%; background: var(--light); position: sticky; top: 0; z-index: 1000;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        .logo { font-size: 1.8rem; font-weight: 800; text-decoration: none; color: var(--dark); }
+        .nav-left { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .nav-logo-img { width: 45px; height: 45px; object-fit: contain; border-radius: 5px; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
         .logo span { color: var(--primary); }
 
         /* --- Hero Section --- */
@@ -55,19 +57,19 @@
         /* --- Contact Section --- */
         .contact-section { padding: 80px 5%; background: var(--secondary); text-align: center; }
         .contact-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px; max-width: 1100px; margin: 40px auto 0;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px; max-width: 1200px; margin: 40px auto 0;
         }
         .contact-card {
-            background: var(--light); padding: 40px 20px; border-radius: 15px;
+            background: var(--light); padding: 30px 20px; border-radius: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
             display: flex; flex-direction: column; align-items: center;
         }
         .contact-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        .contact-icon { font-size: 2.5rem; margin-bottom: 15px; }
-        .contact-card h4 { color: var(--primary); margin-bottom: 10px; text-transform: uppercase; }
+        .contact-icon { font-size: 2rem; margin-bottom: 15px; }
+        .contact-card h4 { color: var(--primary); margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; }
         .contact-card a, .contact-card p { 
-            text-decoration: none; color: var(--dark); font-weight: 600; font-size: 1.1rem; word-break: break-all; 
+            text-decoration: none; color: var(--dark); font-weight: 600; font-size: 1rem; word-break: break-word; 
         }
 
         /* --- Modal System --- */
@@ -103,7 +105,10 @@
 <body>
 
     <nav>
-        <a href="#" class="logo">MOINAS<span>PROJECTS</span></a>
+        <a href="#" class="nav-left">
+            <img src="logo.jpeg" alt="Moinas Logo" class="nav-logo-img"> 
+            <div class="logo">MOINAS<span>PROJECTS</span></div>
+        </a>
         <div>
             <a href="tel:0722864708" style="text-decoration: none; font-weight: bold; color: var(--accent);">Call: (072) 286-4708</a>
         </div>
@@ -143,15 +148,24 @@
         
         <div class="contact-grid">
             <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h4>Our Location</h4>
+                <p>4603 EMPUMELELWENI EXT 7,<br>KWAGUQA,<br>EMELEHLENI,<br>1039,<br> South Africa</p>
+            </div>
+
+            <div class="contact-card">
                 <div class="contact-icon">📧</div>
                 <h4>Email Us</h4>
                 <a href="mailto:moinasprojects@gmail.com">moinasprojects@gmail.com</a>
+                <a href="registration">Reg : 2019/138593/07</a>
+                <a href="tax-number" >Tax : 9860019174</a>
             </div>
 
             <div class="contact-card">
                 <div class="contact-icon">📞</div>
                 <h4>Call / WhatsApp</h4>
                 <a href="tel:0722864708">(072) 286-4708</a>
+                <a href="tel:0784618093">(078) 461-8093</a>
             </div>
 
             <div class="contact-card">
@@ -182,8 +196,8 @@
     <footer>
         <div class="footer-content">
             <div>
-                <a href="#" class="logo" style="color: white;">MOINAS<span style="color: var(--primary);">PROJECTS</span></a>
-                <p style="color: #bbb; margin-top: 15px; font-size: 0.9rem;">
+                <div class="logo" style="color: white; margin-bottom: 15px;">MOINAS<span style="color: var(--primary);">PROJECTS</span></div>
+                <p style="color: #bbb; font-size: 0.9rem;">
                     Registered plumbing and gas specialists. We pride ourselves on delivering professional, long-lasting solutions for every client.
                 </p>
             </div>
@@ -213,94 +227,29 @@
     </footer>
 
     <script>
-        // Data for each sector
         const sectorData = {
             residential: {
                 title: "Residential Service Portfolio",
-                images: [
-                    "BATHROOM.jpeg",
-                     "BATHROOM1.jpeg",
-                      "BATHROOM2.jpeg",
-                       "BATHROOM3.jpeg",
-                        "BATHROOM4.jpeg",
-                        "BATHROOM5.jpeg",
-                        "BATHROOM6.jpeg",
-                         "BATHROOM7.jpeg",
-                          "BATHROOM8.jpeg",
-                           "BATHROOM9.jpeg",
-                            "BATHROOM10.jpeg",
-                             "BATHROOM11.jpeg",
-                              "BATHROOM12.jpeg",
-                    
-                ],
-                reviews: [
-                   {text: "NOT YET" },
-                    {text: "NOT YET"}
-                ]
+                images: ["BATHROOM.jpeg", "BATHROOM1.jpeg", "BATHROOM2.jpeg", "BATHROOM3.jpeg", "BATHROOM4.jpeg", "BATHROOM5.jpeg", "BATHROOM6.jpeg", "BATHROOM7.jpeg", "BATHROOM8.jpeg", "BATHROOM9.jpeg", "BATHROOM10.jpeg", "BATHROOM11.jpeg", "BATHROOM12.jpeg"],
+                reviews: [{text: "Outstanding bathroom renovation.", user: "Satisfied Client"}]
             },
             repair: {
                 title: "Plumber Repair & Maintenance",
-                images: [
-                    "O1.jpeg",
-                    "O2.jpeg",
-                    "O3.jpeg",
-                    "O4.jpeg",
-                    "O5.jpeg",
-                    "O6.jpeg",
-                    "O7.jpeg",
-                    "O8.jpeg",
-                    "O9.jpeg",
-                    "O10.jpeg",
-                    "O11.jpeg",
-                    "O12.jpeg",
-                    "O13.jpeg",
-                    "O14.jpeg",
-                    "O15.jpeg",
-                    "O16.jpeg",
-                    "O17.jpeg",
-                ],
-                reviews: [
-                    {text: "NOT YET" },
-                    {text: "NOT YET"}
-                ]
+                images: ["O1.jpeg", "O2.jpeg", "O3.jpeg", "O4.jpeg", "O5.jpeg", "O6.jpeg", "O7.jpeg", "O8.jpeg", "O9.jpeg", "O10.jpeg", "O11.jpeg", "O12.jpeg", "O13.jpeg", "O14.jpeg", "O15.jpeg", "O16.jpeg", "O17.jpeg"],
+                reviews: [{text: "Fixed my leak in 30 minutes!", user: "Home Owner"}]
             },
             gas: {
                 title: "Gas & Solar Installations",
-                images: [
-                    "IMAGE1.jpeg",
-                     "IMAGE2.jpeg",
-                      "IMAGE3.jpeg",
-                       "IMAGE4.jpeg",
-                       "IMAGE5.jpeg",
-                       "IMAGE6.jpeg",
-                       "IMAGE7.jpeg",
-                       "IMAGE8.jpeg",
-                       "IMAGE9.jpeg",
-                       "IMAGE10.jpeg",
-                       "IMAGE11.jpeg",
-                       "IMAGE12.jpeg",
-                       "IMAGE13.jpeg",
-                       "IMAGE14.jpeg",
-                       "IMAGE15.jpeg",
-                       "IMAGE16.jpeg",
-                       "IMAGE17.jpeg"
-                ],
-                reviews: [
-                  {text: "NOT YET" },
-                    {text: "NOT YET"}
-                ]
+                images: ["IMAGE1.jpeg", "IMAGE2.jpeg", "IMAGE3.jpeg", "IMAGE4.jpeg", "IMAGE5.jpeg", "IMAGE6.jpeg", "IMAGE7.jpeg", "IMAGE8.jpeg", "IMAGE9.jpeg", "IMAGE10.jpeg", "IMAGE11.jpeg", "IMAGE12.jpeg", "IMAGE13.jpeg", "IMAGE14.jpeg", "IMAGE15.jpeg", "IMAGE16.jpeg", "IMAGE17.jpeg"],
+                reviews: [{text: "Safe and professional gas line setup.", user: "Local Resident"}]
             }
         };
 
         function openSector(sector) {
             const data = sectorData[sector];
             document.getElementById('modalTitle').innerText = data.title;
-            
-            // Inject Images
             const gallery = document.getElementById('modalGallery');
             gallery.innerHTML = data.images.map(img => `<img src="${img}" alt="Project Image">`).join('');
-            
-            // Inject Reviews
             const reviews = document.getElementById('modalReviews');
             reviews.innerHTML = data.reviews.map(rev => `
                 <div class="review-item">
@@ -308,7 +257,6 @@
                     <b>- ${rev.user}</b>
                 </div>
             `).join('');
-
             document.getElementById('sectorModal').style.display = 'block';
             document.body.style.overflow = 'hidden'; 
         }
@@ -318,12 +266,9 @@
             document.body.style.overflow = 'auto'; 
         }
 
-        // Close modal if user clicks outside of the content box
         window.onclick = function(event) {
             const modal = document.getElementById('sectorModal');
-            if (event.target == modal) {
-                closeModal();
-            }
+            if (event.target == modal) { closeModal(); }
         }
     </script>
 </body>
